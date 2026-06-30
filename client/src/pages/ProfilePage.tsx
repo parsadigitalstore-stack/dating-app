@@ -28,9 +28,9 @@ export default function ProfilePage() {
         body: form,
       });
       setProfile(data.profile);
-      setStatus('Saved!');
+      setStatus('ذخیره شد!');
     } catch (err) {
-      setStatus(err instanceof Error ? err.message : 'Failed to save');
+      setStatus(err instanceof Error ? err.message : 'ذخیره ناموفق بود');
     } finally {
       setBusy(false);
     }
@@ -44,7 +44,7 @@ export default function ProfilePage() {
   return (
     <div className="page profile-page">
       <header className="topbar">
-        <h2>My Profile</h2>
+        <h2>پروفایل من</h2>
       </header>
       <div className="profile-head">
         {profile.photoUrl ? (
@@ -55,37 +55,37 @@ export default function ProfilePage() {
           </div>
         )}
         <h3>
-          {profile.name}, {profile.age}
+          {profile.name}، {profile.age}
         </h3>
       </div>
       <form onSubmit={onSubmit} className="form">
-        <label className="field-label">Name</label>
+        <label className="field-label">نام</label>
         <input
           value={form.name}
           onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
         />
-        <label className="field-label">City</label>
+        <label className="field-label">شهر</label>
         <input
           value={form.city}
           onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
         />
-        <label className="field-label">Photo URL</label>
+        <label className="field-label">لینک عکس</label>
         <input
           value={form.photoUrl}
           onChange={(e) => setForm((f) => ({ ...f, photoUrl: e.target.value }))}
         />
-        <label className="field-label">Interested in</label>
+        <label className="field-label">علاقه‌مند به</label>
         <select
           value={form.interestedIn}
           onChange={(e) =>
             setForm((f) => ({ ...f, interestedIn: e.target.value as Preference }))
           }
         >
-          <option value="everyone">Everyone</option>
-          <option value="female">Women</option>
-          <option value="male">Men</option>
+          <option value="everyone">همه</option>
+          <option value="female">خانم‌ها</option>
+          <option value="male">آقایان</option>
         </select>
-        <label className="field-label">Bio</label>
+        <label className="field-label">بیو</label>
         <textarea
           rows={3}
           value={form.bio}
@@ -93,11 +93,11 @@ export default function ProfilePage() {
         />
         {status && <div className="muted">{status}</div>}
         <button type="submit" className="btn primary" disabled={busy}>
-          {busy ? 'Saving…' : 'Save changes'}
+          {busy ? 'در حال ذخیره…' : 'ذخیره تغییرات'}
         </button>
       </form>
       <button className="btn ghost full" onClick={onLogout}>
-        Log out
+        خروج از حساب
       </button>
     </div>
   );

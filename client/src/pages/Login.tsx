@@ -18,7 +18,7 @@ export default function Login() {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+      setError(err instanceof Error ? err.message : 'ورود ناموفق بود');
     } finally {
       setBusy(false);
     }
@@ -29,31 +29,31 @@ export default function Login() {
       <div className="auth-card">
         <div className="brand">
           <span className="brand-heart">❤</span>
-          <h1>Spark</h1>
+          <h1>اسپارک</h1>
         </div>
-        <p className="muted">Find your spark. Sign in to continue.</p>
+        <p className="muted">جرقه‌ات رو پیدا کن. برای ادامه وارد شو.</p>
         <form onSubmit={onSubmit} className="form">
           <input
             type="email"
-            placeholder="Email"
+            placeholder="ایمیل"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
           <input
             type="password"
-            placeholder="Password"
+            placeholder="رمز عبور"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
           {error && <div className="error">{error}</div>}
           <button type="submit" className="btn primary" disabled={busy}>
-            {busy ? 'Signing in…' : 'Sign in'}
+            {busy ? 'در حال ورود…' : 'ورود'}
           </button>
         </form>
         <p className="muted center">
-          New here? <Link to="/register">Create an account</Link>
+          تازه‌واردی؟ <Link to="/register">یه حساب بساز</Link>
         </p>
       </div>
     </div>

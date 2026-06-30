@@ -22,16 +22,16 @@ export default function Matches() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="center muted page">Loading…</div>;
+  if (loading) return <div className="center muted page">در حال بارگذاری…</div>;
 
   return (
     <div className="page list-page">
       <header className="topbar">
-        <h2>Matches</h2>
+        <h2>مَچ‌ها</h2>
       </header>
       {matches.length === 0 ? (
         <div className="center muted">
-          <p>No matches yet. Keep swiping to find your spark!</p>
+          <p>هنوز مچی نداری. برای پیدا کردن جرقه‌ات به کاوش ادامه بده!</p>
         </div>
       ) : (
         <ul className="match-list">
@@ -45,10 +45,10 @@ export default function Matches() {
                 )}
                 <div className="match-text">
                   <span className="match-name">
-                    {m.profile.name}, {m.profile.age}
+                    {m.profile.name}، {m.profile.age}
                   </span>
                   <span className="match-preview">
-                    {m.lastMessage ?? 'Say hi 👋'}
+                    {m.lastMessage ?? 'سلام کن 👋'}
                   </span>
                 </div>
               </Link>

@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 
 function Protected({ children }: { children: ReactNode }) {
   const { profile, loading } = useAuth();
-  if (loading) return <div className="center muted">Loading…</div>;
+  if (loading) return <div className="center muted">در حال بارگذاری…</div>;
   if (!profile) return <Navigate to="/login" replace />;
   return <>{children}</>;
 }
