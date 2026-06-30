@@ -26,7 +26,7 @@ export default function Discover() {
     setLoading(true);
     api<{ profiles: Profile[] }>('/users/discover')
       .then((data) => setDeck(data.profiles))
-      .catch((err) => setError(err instanceof Error ? err.message : 'Failed to load'))
+      .catch((err) => setError(err instanceof Error ? err.message : 'خطا در بارگذاری'))
       .finally(() => setLoading(false));
   }, []);
 
@@ -58,22 +58,22 @@ export default function Discover() {
     }
   }
 
-  if (loading) return <div className="center muted page">Loading profiles…</div>;
+  if (loading) return <div className="center muted page">در حال بارگذاری پروفایل‌ها…</div>;
   if (error) return <div className="center error page">{error}</div>;
 
   return (
     <div className="page discover">
       <header className="topbar">
         <span className="brand-heart">❤</span>
-        <h2>Spark</h2>
+        <h2>اسپارک</h2>
       </header>
 
       <div className="deck">
         {!current && (
           <div className="empty-deck">
-            <p>No more people nearby right now.</p>
+            <p>فعلاً کس دیگه‌ای این اطراف نیست.</p>
             <button className="btn" onClick={load}>
-              Refresh
+              به‌روزرسانی
             </button>
           </div>
         )}
@@ -94,7 +94,7 @@ export default function Discover() {
                 )}
                 <div className="card-info">
                   <h3>
-                    {p.name}, <span>{p.age}</span>
+                    {p.name}، <span>{p.age}</span>
                   </h3>
                   {p.city && <p className="card-city">📍 {p.city}</p>}
                   {p.bio && <p className="card-bio">{p.bio}</p>}
@@ -106,10 +106,10 @@ export default function Discover() {
 
       {current && (
         <div className="swipe-actions">
-          <button className="circle nope" onClick={() => swipe(false)} aria-label="Nope">
+          <button className="circle nope" onClick={() => swipe(false)} aria-label="رد">
             ✕
           </button>
-          <button className="circle like" onClick={() => swipe(true)} aria-label="Like">
+          <button className="circle like" onClick={() => swipe(true)} aria-label="پسند">
             ❤
           </button>
         </div>
@@ -118,17 +118,17 @@ export default function Discover() {
       {matched && (
         <div className="modal-backdrop" onClick={() => setMatched(null)}>
           <div className="match-modal" onClick={(e) => e.stopPropagation()}>
-            <h2>It's a match! 🎉</h2>
-            <p>You and {matched.profile.name} liked each other.</p>
+            <h2>مچ شدید! 🎉</h2>
+            <p>تو و {matched.profile.name} همدیگر رو پسند کردید.</p>
             <div className="match-actions">
               <button
                 className="btn primary"
                 onClick={() => navigate(`/chat/${matched.matchId}`)}
               >
-                Send a message
+                ارسال پیام
               </button>
               <button className="btn ghost" onClick={() => setMatched(null)}>
-                Keep swiping
+                ادامه کاوش
               </button>
             </div>
           </div>

@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
 
 const items = [
-  { to: '/', label: 'Discover', icon: '🔥' },
-  { to: '/matches', label: 'Matches', icon: '💬' },
-  { to: '/profile', label: 'Profile', icon: '👤' },
+  { to: '/', label: 'کاوش', icon: '🔥' },
+  { to: '/matches', label: 'مَچ‌ها', icon: '💬' },
+  { to: '/profile', label: 'پروفایل', icon: '👤' },
 ];
 
 export default function NavBar() {

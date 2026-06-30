@@ -11,7 +11,7 @@ import type { ReactNode } from 'react';
 
 function Protected({ children }: { children: ReactNode }) {
   const { profile, loading } = useAuth();
-  if (loading) return <div className="center muted">Loading…</div>;
+  if (loading) return <div className="center muted">در حال بارگذاری…</div>;
   if (!profile) return <Navigate to="/login" replace />;
   return <>{children}</>;
 }
@@ -19,7 +19,9 @@ function Protected({ children }: { children: ReactNode }) {
 export default function App() {
   const { profile } = useAuth();
   const location = useLocation();
-  const showNav = profile && !['/login', '/register'].includes(location.pathname);
+  const hideNavPrefixes = ['/login', '/register', '/chat'];
+  const showNav =
+    profile && !hideNavPrefixes.some((p) => location.pathname.startsWith(p));
 
   return (
     <div className="app">
