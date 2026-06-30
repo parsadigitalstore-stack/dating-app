@@ -19,7 +19,9 @@ function Protected({ children }: { children: ReactNode }) {
 export default function App() {
   const { profile } = useAuth();
   const location = useLocation();
-  const showNav = profile && !['/login', '/register'].includes(location.pathname);
+  const hideNavPrefixes = ['/login', '/register', '/chat'];
+  const showNav =
+    profile && !hideNavPrefixes.some((p) => location.pathname.startsWith(p));
 
   return (
     <div className="app">
